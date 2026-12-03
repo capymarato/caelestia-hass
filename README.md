@@ -158,3 +158,6 @@ patches/content-qml.patch
 homeassistant.example.json
 install.sh
 ```
+
+## AI Disclaimer
+This was created by Claude Code according to my specifications
