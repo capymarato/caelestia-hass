@@ -1,0 +1,77 @@
+{
+    "enabled": true,
+    "url": "http://homeassistant.local:8123",
+    "token": "",
+    "tokenFile": "",
+    "pollInterval": 5000,
+    "tileWidth": 128,
+    "tileHeight": 88,
+    "thermostatDragRange": 10,
+    "alarmMin": "06:00",
+    "alarmMax": "12:00",
+    "alarmStep": 5,
+    "alarmDragRange": 120,
+    "lightScrollStep": 5,
+    "scrollCommitDelay": 600,
+    "accents": { "light": "primary", "thermostat": "tertiary", "alarm": "secondary", "switch": "secondary" },
+    "automationsWidth": 300,
+    "automationsMaxVisible": 8,
+    "rooms": [
+        {
+            "name": "Living Room",
+            "icon": "weekend",
+            "scenes": [
+                { "entity": "scene.living_room_movie_night", "name": "Movie night", "icon": "movie" }
+            ],
+            "entities": [
+                { "entity": "light.living_room_ceiling", "name": "Ceiling" },
+                { "entity": "climate.living_room", "name": "Thermostat" },
+                { "entity": "switch.living_room_tv_plug", "name": "TV", "icon": "tv" }
+            ]
+        },
+        {
+            "name": "Kitchen",
+            "icon": "kitchen",
+            "scenes": [
+                { "entity": "scene.kitchen_cooking", "name": "Cooking", "icon": "skillet" }
+            ],
+            "entities": [
+                { "entity": "light.kitchen_pendant", "name": "Pendant" },
+                { "entity": "climate.kitchen", "name": "Thermostat" },
+                { "entity": "switch.kitchen_coffee_machine", "name": "Coffee", "icon": "coffee_maker" }
+            ]
+        },
+        {
+            "name": "Bedroom",
+            "icon": "bed",
+            "scenes": [
+                { "entity": "scene.bedroom_good_night", "name": "Good night", "icon": "bedtime" }
+            ],
+            "entities": [
+                { "entity": "light.bedroom_bedside", "name": "Bedside" },
+                { "entity": "climate.bedroom", "name": "Thermostat", "onMode": "heat" },
+                { "type": "alarm", "entity": "input_boolean.alarm_weekdays", "time": "input_datetime.alarm_weekdays", "name": "Weekdays" },
+                { "type": "alarm", "entity": "input_boolean.alarm_weekend", "time": "input_datetime.alarm_weekend", "name": "Weekend" }
+            ]
+        },
+        {
+            "name": "Office",
+            "icon": "desk",
+            "scenes": [
+                { "entity": "scene.office_focus", "name": "Focus", "icon": "center_focus_strong" }
+            ],
+            "entities": [
+                { "entity": "light.office_desk", "name": "Desk lamp" },
+                { "entity": "climate.office", "name": "Thermostat" },
+                { "entity": "switch.office_monitor_plug", "name": "Monitors", "icon": "desktop_windows" },
+                { "type": "switch", "entity": "light.office_3d_printer_plug", "name": "3D printer", "icon": "electrical_services" }
+            ]
+        }
+    ],
+    "automations": [
+        { "entity": "automation.hallway_motion_lights", "name": "Hallway motion lights", "icon": "motion_sensor_active" },
+        { "entity": "automation.outdoor_lights_at_sunset", "name": "Outdoor lights at sunset", "icon": "wb_twilight" },
+        { "entity": "automation.eco_heating_when_away", "name": "Eco heating when away", "icon": "nest_eco_leaf" },
+        { "entity": "automation.wake_up_routine", "name": "Wake-up routine", "icon": "sunny" }
+    ]
+}

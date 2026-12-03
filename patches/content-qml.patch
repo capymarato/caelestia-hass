@@ -1,0 +1,38 @@
+diff --git a/modules/dashboard/Content.qml b/modules/dashboard/Content.qml
+index a237d0df..bf8d7974 100644
+--- a/modules/dashboard/Content.qml
++++ b/modules/dashboard/Content.qml
+@@ -9,6 +9,7 @@ import Caelestia.Config
+ import Caelestia.I18n
+ import qs.components
+ import qs.components.filedialog
++import qs.modules.dashboard.homeassistant
+ 
+ Item {
+     id: root
+@@ -41,6 +42,12 @@ Item {
+                 iconName: "cloud",
+                 text: Tr.tr("Weather"),
+                 enabled: Config.dashboard.showWeather
++            },
++            {
++                component: homeAssistantComponent,
++                iconName: "home_iot_device",
++                text: Tr.tr("Home"),
++                enabled: Hass.enabled
+             }
+         ];
+         return allTabs.filter(tab => tab.enabled);
+@@ -182,6 +189,12 @@ Item {
+                 WeatherTab {}
+             }
+ 
++            Component {
++                id: homeAssistantComponent
++
++                HassTab {}
++            }
++
+             Behavior on contentX {
+                 Anim {}
+             }
